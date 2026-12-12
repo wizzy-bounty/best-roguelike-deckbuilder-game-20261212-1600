@@ -140,7 +140,7 @@ export function combatHtml(state) {
 
   const pips = Array.from({ length: 10 }, (_, i) =>
     `<div class="heat-pip ${i < combat.heat ? 'on' : ''} ${i >= 7 ? 'danger' : ''}"></div>`).join('');
-  const resonant = isResonant(run, combat);
+  const bellResonant = isResonant(run, combat);
   const logLines = combat.log.slice(-7).map((line) => `<div>${esc(line)}</div>`).join('');
 
   return `
@@ -161,7 +161,7 @@ export function combatHtml(state) {
   <div class="heat-meter" title="Ember damage +${Math.floor(combat.heat / 2)} · Resonance at ${resonanceThreshold(run, combat)}+ Heat · 8+ Heat burns you at end of turn">
     <span style="color:#ffb37f">HEAT ${combat.heat}</span>
     <div class="heat-pips">${pips}</div>
-    ${resonant ? '<span class="resonant">🔔 Resonant</span>' : `<span style="color:#8d97c4">Resonance at ${resonanceThreshold(run, combat)}</span>`}
+    ${bellResonant ? '<span class="resonant">🔔 Resonant</span>' : `<span style="color:#8d97c4">Resonance at ${resonanceThreshold(run, combat)}</span>`}
     ${combat.heat >= 8 ? '<span class="heat-warn">⚠ will burn!</span>' : ''}
   </div>
   <div class="energy-orb"><div><div class="num">${combat.energy}</div><div class="lbl">ENERGY</div></div></div>

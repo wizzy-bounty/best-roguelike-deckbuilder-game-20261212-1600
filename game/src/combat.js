@@ -214,7 +214,7 @@ export function playCard(run, combat, handIndex, targetIndex, events) {
 
   combat.energy -= cardCost(card);
   combat.hand.splice(handIndex, 1);
-  const resonant = isResonant(run, combat);
+  const bellResonant = isResonant(run, combat);
   log(combat, `You play ${base.name}${card.upgraded ? '+' : ''}.`);
   events.push({ type: 'play', element: base.element, target: targetIndex });
 
@@ -240,7 +240,7 @@ export function playCard(run, combat, handIndex, targetIndex, events) {
   }
   if (fx.dmgAll !== undefined) {
     const dmg = previewDamage(run, combat, card);
-    const times = fx.resonanceRepeat && resonant ? 2 : 1;
+    const times = fx.resonanceRepeat && bellResonant ? 2 : 1;
     for (let t = 0; t < times; t++) {
       for (const enemy of combat.enemies) {
         if (enemy.alive) damageEnemy(run, combat, enemy, dmg, events);
@@ -268,9 +268,9 @@ export function playCard(run, combat, handIndex, targetIndex, events) {
   if (fx.vent) ventHeat(run, combat, fx.vent, events);
   if (fx.heat) gainHeat(run, combat, fx.heat, events);
   if (fx.energy) combat.energy += fx.energy;
-  if (fx.resonanceEnergy && resonant) combat.energy += fx.resonanceEnergy;
+  if (fx.resonanceEnergy && bellResonant) combat.energy += fx.resonanceEnergy;
   if (fx.draw) drawCards(combat, fx.draw, events);
-  if (fx.resonanceDraw && resonant) drawCards(combat, fx.resonanceDraw, events);
+  if (fx.resonanceDraw && bellResonant) drawCards(combat, fx.resonanceDraw, events);
   if (fx.heal) {
     const healed = Math.min(run.maxHp - run.hp, fx.heal);
     run.hp += healed;
